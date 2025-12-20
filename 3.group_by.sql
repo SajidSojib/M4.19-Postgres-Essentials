@@ -14,6 +14,34 @@ select grade, count(*) from students2 group by grade;
 
 
 
+---------- filtering with group by -----------
+-- WHERE filters rows BEFORE grouping
+-- HAVING filters groups AFTER grouping (works on aggregated data).
+
+-- courses with more than 3 students                   
+select course, count(*) from students2 group by course having count(*)>3;    
+
+-- countries where avg age > 21
+select country, avg(age) from students2 group by country having avg(age)>21;
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
