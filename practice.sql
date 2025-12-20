@@ -72,5 +72,127 @@ INSERT INTO enrollments (enrollment_id, student_id, course_id, enrollment_date, 
 
 
 
+-- Display all students and their phone numbers.
+-- If the phone number is NULL, show 'Not Provided' using COALESCE.
+select first_name, coalesce(phone, 'Not Provided') from students;
 
+
+-- Show all courses ordered by price (highest to lowest) and limit the result to 5 courses.
+select * from courses order by price desc limit 5;
+
+
+-- Display courses for page 2, assuming 3 courses per page, using LIMIT and OFFSET.
+select * from courses offset 3*1 limit 3;
+
+
+-- Update the price of all courses in the Programming category by increasing it 10%.
+select price from courses where category = 'Programming';     -- 59.99, 54.99
+update courses set price = (price+price*0.1) where category = 'Programming';  -- 65.99, 60.49
+
+
+-- Delete all enrollment records where progress_percentage is NULL.
+delete from enrollments where progress_percentage is null; 
+
+
+-- Find the total paid amount per course category using GROUP BY.
+select
+  category,
+  coalesce(sum(paid_amount), 0) as total_paid_amount,
+  count(e.course_id) as enrollment_count
+from
+  enrollments as e
+  right join courses as c on e.course_id = c.course_id
+  group by category 
+  order by total_paid_amount desc;
+
+
+-- Show course categories where the average course price is greater than 60 using HAVING.
+select 
+  category, avg(price) 
+from courses group by 
+  category having avg(price)>60;
+
+
+-- Count how many students are enrolled in each course.
+select
+  c.course_title, count(e.student_id)
+from enrollments as e
+right join courses as c on
+  e.course_id = c.course_id
+group by c.course_title;
+
+
+-- Explain what happens if you try to insert an enrollment with a student_id
+-- that does not exist in the students table.
+it will give error
+
+
+-- Display student full name, course title, and paid amount using an INNER JOIN.
+select 
+  concat(s.first_name, ' ', s.last_name) as full_name,
+  c.course_title,
+  e.paid_amount
+from 
+  enrollments as e
+inner join courses as c on 
+  c.course_id = e.course_id
+inner join students as s on
+  s.student_id = e.student_id;
+  
+
+-- Display all students and their enrolled courses.
+-- Include students who have not enrolled in any course using a LEFT JOIN.
+select 
+  concat(s.first_name, ' ', s.last_name) as full_name,
+  c.course_title
+from 
+  students as s
+left join enrollments as e on 
+  s.student_id = e.student_id
+left join courses as c on
+  c.course_id = e.course_id;
+
+
+-- Display all courses and their enrolled students.
+-- Include courses that have no enrollments using a RIGHT JOIN.
+select 
+  c.course_title,
+  COALESCE(s.first_name || ' ' || s.last_name, 'No students') AS student_name
+from 
+  students as s
+right join enrollments as e on
+  s.student_id = e.student_id
+right join courses as c on
+  c.course_id = e.course_id;
+
+
+-- Display all students and all courses, even if there is no matching enrollment, using a FULL JOIN.
+select 
+  COALESCE(s.first_name || ' ' || s.last_name) AS student_name,
+  c.course_title
+from 
+  enrollments as e
+full join courses as c on 
+  c.course_id = e.course_id
+full join students as s on
+  s.student_id = e.student_id;
+
+
+-- Show the number of enrollments per year based on enrollment_date.
+select
+  extract(year from enrollment_date) as year,
+  count(*) as student_count
+from enrollments
+group by extract(year from enrollment_date);
+
+
+-- Find the average progress percentage per course, ignoring NULL values.
+select
+  c.course_title,
+  avg(e.progress_percentage)
+from enrollments as e
+right join courses as c on
+  c.course_id = e.course_id
+where progress_percentage is not null
+group by c.course_title;
 

@@ -1,5 +1,10 @@
 # PostgreSQL Learning Progress 📚
 
+## **All Slide Links**
+
+🔗 Practice Repo: https://github.com/Apollo-Level2-Web-Dev/PostgreSQL-b5-module19-practice-tasks
+
+
 ## **Topics Covered Today**
 
 ### **🛠️ Table Modification**
