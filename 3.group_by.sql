@@ -24,25 +24,3 @@ select course, count(*) from students2 group by course having count(*)>3;
 -- countries where avg age > 21
 select country, avg(age) from students2 group by country having avg(age)>21;
       
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
