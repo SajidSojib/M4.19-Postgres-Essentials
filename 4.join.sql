@@ -68,8 +68,28 @@ full join users on posts.user_id = users.id;
 
 
 
+create table employees(
+  emp_id int,
+  emp_name varchar(50),
+  dept_id int
+);
 
+create table departments(
+  dept_id int,
+  dept_name varchar(50)
+);
 
+INSERT INTO employees (emp_id, emp_name, dept_id)  VALUES (1, 'John Smith', 101), (2, 'Sarah Johnson', 102);
+INSERT INTO departments (dept_id, dept_name) VALUES (101, 'Engineering'), (102, 'Marketing');
+
+select * from employees;
+select * from departments;
+
+-- cross join -> Returns product (every row from table1 × every row from table2)
+select * from employees cross join departments;
+
+-- natural join -> Automatically joins on columns with same name (if no common column then cross)
+select * from employees natural join departments;
 
 
 
