@@ -193,6 +193,11 @@ INNER JOIN users ON posts.user_id = users.id;
 SELECT p.id AS post_id, title, user_name 
 FROM posts AS p
 INNER JOIN users AS u ON p.user_id = u.id;
+
+-- if both table has same column then combine by USING
+SELECT p.id AS post_id, title, user_name 
+FROM posts AS p
+INNER JOIN users AS u using(user_id);
 ```
 
 ##### **2. LEFT JOIN**

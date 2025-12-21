@@ -41,7 +41,7 @@ select * from posts
 join users on posts.user_id = users.id;
 
 select * from posts 
-inner join users on posts.user_id = users.id;
+inner join users on using(user_id);                 -- if both have same column
 
 -- retrive all post title with their username
 select title, user_name from posts                  -- it keeps only the posts whoes p.user_id = u.id

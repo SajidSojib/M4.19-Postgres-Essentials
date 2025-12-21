@@ -191,8 +191,7 @@ select
   c.course_title,
   avg(e.progress_percentage)
 from enrollments as e
-right join courses as c on
-  c.course_id = e.course_id
+right join courses as c using(course_id)
 where progress_percentage is not null
 group by c.course_title;
 
